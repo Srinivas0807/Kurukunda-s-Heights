@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurukunda’s Heights – Welcome</title>
+<meta name="description" content="Kurukunda’s Heights community portal: SmartGate security and Society360 apartment management.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f8f6;--ink:#0d3b33;--tx:#1d2b27;--mute:#587068;--line:#d8e2dd;--gold:#c9972b;--goldbg:#f8ecd0;--sg:#2457c5;--sgbg:#e0e9fb;--sc:#0f7a5c;--scbg:#d8f1e7;--red:#d63d2e;--redbg:#fde4e0;--amber:#9a5f00;--amberbg:#fff0cf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3,.brand{font-family:Outfit,system-ui,sans-serif;margin:0;line-height:1.1;letter-spacing:-.02em;color:var(--ink)}
+:focus-visible{outline:3px solid #4b8dff;outline-offset:2px}
+.hide{display:none!important}
+.btn{display:inline-block;border:0;border-radius:10px;padding:12px 20px;font:600 16px Figtree,sans-serif;cursor:pointer;text-decoration:none;background:var(--ink);color:#fff}
+.btn.gold{background:var(--gold);color:#201600}.btn.g{background:var(--sc)}.btn.b{background:var(--sg)}.btn.r{background:var(--red)}.btn.o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #9db1a8}
+.btn.sm{padding:8px 14px;font-size:14px}.btn.full{width:100%;margin-top:14px}
+/* welcome */
+#welcome{position:fixed;inset:0;z-index:100;background:var(--ink);color:#fff;overflow:auto;padding:36px 22px;transition:opacity .45s}
+#welcome.out{opacity:0;pointer-events:none}
+.wg{max-width:1080px;margin:0 auto;min-height:100%;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+@media(max-width:880px){.wg{grid-template-columns:1fr;gap:28px}}
+.wk{display:flex;align-items:center;gap:10px;font:700 18px Outfit;color:#fff;margin-bottom:26px}
+.kh{width:34px;height:34px;border-radius:9px;background:var(--gold);color:#201600;display:grid;place-items:center;font:800 16px Outfit}
+#welcome h1{color:#fff;font-size:clamp(40px,6vw,68px);font-weight:800}
+#welcome .sub{color:#b5cdc6;font-size:19px;max-width:520px;margin:18px 0 28px}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.pill{border-radius:99px;padding:6px 16px;font-weight:600;font-size:15px}.pill.s{background:#2457c5;color:#fff}.pill.c{background:#0f7a5c;color:#fff}
+.roles{display:grid;gap:12px;max-width:540px}
+.rc{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 18px}
+.rc b{font:700 18px Outfit;display:block}.rc small{color:#b5cdc6}
+.rc select{width:auto;min-width:96px;padding:9px 10px}
+.tw{position:relative;width:290px;margin:0 auto;max-width:100%}
+.tower{background:#082a24;border-radius:16px 16px 0 0;padding:30px 20px 22px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;position:relative}
+.tower:before{content:"KURUKUNDA’S HEIGHTS";position:absolute;top:9px;left:0;right:0;text-align:center;font:700 10px Outfit;letter-spacing:.14em;color:var(--gold)}
+.tower i{height:22px;border-radius:3px;background:#17574c}
+.tower i.lit{animation:lit .7s both}
+@keyframes lit{from{background:#17574c}to{background:var(--gold);box-shadow:0 0 12px rgba(201,151,43,.55)}}
+.base{height:50px;background:#051c18;border-radius:0 0 12px 12px;display:flex;justify-content:center;align-items:flex-end}.arch{width:64px;height:36px;background:var(--gold);border-radius:34px 34px 0 0}
+@media(prefers-reduced-motion:reduce){.tower i.lit{animation:none;background:var(--gold)}.pulse{animation:none}#welcome{transition:none}}
+/* site */
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;background:rgba(245,248,246,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:66px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{font-size:21px;font-weight:800;display:flex;align-items:center;gap:10px}.brand .kh{background:var(--ink);color:var(--gold)}
+.seg{display:flex;background:#e6eee9;border-radius:12px;padding:4px}
+.seg button{border:0;background:none;color:var(--mute);font:600 15px Figtree;padding:9px 18px;border-radius:9px;cursor:pointer}.seg button.on{background:var(--ink);color:#fff}
+.me{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.pulse{width:10px;height:10px;border-radius:50%;background:#22c55e;animation:p 2s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 9px transparent}}
+main{padding:34px 0 50px}
+.mh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}.mh h2{font-size:clamp(30px,4vw,42px);font-weight:800}
+.mtag{border-radius:8px;padding:4px 12px;font-weight:700;font-size:14px}.mtag.sg{background:var(--sgbg);color:var(--sg)}.mtag.sc{background:var(--scbg);color:var(--sc)}
+.md{color:var(--mute);margin:0 0 22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px}.stat b{font:800 30px Outfit;display:block;color:var(--ink)}.stat span{font-size:14px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}.card h3{font-size:20px;margin-bottom:4px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select{width:100%;padding:11px 12px;border:1px solid #b3c4bb;border-radius:9px;font:inherit;background:#fff;color:var(--tx)}
+.stack{display:grid;gap:16px}
+.row{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:10px}
+.row b{display:block}.row small,.empty{color:var(--mute)}.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.t-expected,.t-progress{background:var(--sgbg);color:var(--sg)}.t-pending,.t-open,.t-held{background:var(--amberbg);color:var(--amber)}.t-approved,.t-in,.t-done,.t-paid,.t-collected,.t-verified{background:var(--scbg);color:#0b6a50}.t-denied,.t-rejected,.t-wrongflat{background:var(--redbg);color:var(--red)}.t-out,.t-away{background:#e6ece9;color:var(--mute)}
+.alert{background:var(--red);color:#fff;border-radius:14px;padding:14px 18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.alert b{font:800 20px Outfit}.alert .btn{background:#fff;color:var(--red)}
+.code{font:800 22px Outfit;letter-spacing:4px;color:var(--ink)}
+.feed{max-height:230px;overflow:auto;font-size:14px;margin-top:8px}.feed div{padding:7px 0;border-bottom:1px solid var(--line)}.feed span{color:var(--mute);margin-right:8px}
+.sos{background:var(--red);font-size:18px;padding:16px}
+.prog{height:12px;background:#dbe6e0;border-radius:9px;overflow:hidden;margin:10px 0}.prog i{display:block;height:100%;background:var(--sc);transition:width .4s}
+.fl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.fl .tag{font-size:12px}
+.cols.one{grid-template-columns:1fr}#tabs{margin-bottom:16px;width:fit-content;max-width:100%;flex-wrap:wrap}.pb{height:8px;background:#dbe6e0;border-radius:6px;overflow:hidden;margin-top:6px}.pb i{display:block;height:100%;background:var(--sg)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:150}
+footer{background:var(--ink);color:#b5cdc6;padding:32px 0;font-size:15px}footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}footer b{color:#fff;font-family:Outfit;font-size:18px}
+
+/* animated welcome splash */
+#splash{position:fixed;inset:0;z-index:200;background:radial-gradient(circle at 50% 28%,#14574b,#082a24 72%);color:#fff;display:grid;place-items:center;cursor:pointer;overflow:auto;padding:24px;transition:opacity .6s .7s,transform .9s .5s}
+#splash.go{opacity:0;transform:scale(1.18);pointer-events:none}
+.sp-in{text-align:center;display:grid;justify-items:center;gap:22px}
+.sp-tower{width:250px;max-width:100%;transform-origin:50% 100%;animation:rise 1.3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(90px) scaleY(.55)}}
+.sp-name{font:800 clamp(38px,8vw,78px) Outfit,sans-serif;color:#fff;letter-spacing:-.02em;line-height:1.05;margin:0}
+.sp-name .w{display:inline-block;white-space:nowrap}
+.sp-name .c{display:inline-block;opacity:0;animation:ch .65s forwards cubic-bezier(.2,.8,.2,1)}
+@keyframes ch{from{opacity:0;transform:translateY(.6em) rotate(6deg)}to{opacity:1;transform:none}}
+.sp-pills{justify-content:center;margin:0;animation:fade 1s 2.3s both}
+@keyframes fade{from{opacity:0}}
+.sp-tap{margin:0;color:var(--gold);font-weight:600;font-size:18px;animation:fade 1s 2.8s both,bob 1.8s 3.8s infinite}
+@keyframes bob{50%{transform:translateY(-6px);opacity:.6}}
+.gate{width:76px;height:40px;display:flex;border-radius:38px 38px 0 0;overflow:hidden;background:#ffe28a;box-shadow:0 0 34px rgba(255,200,80,.65)}
+.gate i{flex:1;background:var(--gold);border:1px solid #8a6516;transition:transform .9s cubic-bezier(.6,0,.2,1)}
+#splash.go .dl{transform:translateX(-100%)}#splash.go .dr{transform:translateX(100%)}
+/* roles page entrance */
+#welcome h1,#welcome .sub,#welcome .pills,.rc{animation:up .7s both cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+.rc:nth-child(1){animation-delay:.25s}.rc:nth-child(2){animation-delay:.4s}.rc:nth-child(3){animation-delay:.55s}.rc:nth-child(4){animation-delay:.7s}
+@media(prefers-reduced-motion:reduce){#splash{transition:none}.sp-tower,.sp-pills,.sp-tap,#welcome h1,#welcome .sub,#welcome .pills,.rc{animation:none}.sp-name .c{animation:none;opacity:1}.gate i{transition:none}}
+.otp{background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px;margin-top:14px;text-align:center}.otp b{display:block;font:800 38px Outfit,sans-serif;letter-spacing:8px;color:var(--gold);margin:2px 0}.otp small{color:#b5cdc6}
+.t-expired{background:#e6ece9;color:var(--mute)}.t-cancelled{background:var(--redbg);color:var(--red)}
+.rcp{background:#fff;color:#000;border:2px solid var(--ink);border-radius:8px;padding:24px}.rch{font:800 24px Outfit,sans-serif;color:var(--ink)}.rcp table{width:100%;border-collapse:collapse;margin-top:16px}.rcp td{padding:8px 4px;border-bottom:1px solid #d8e2dd;vertical-align:top}.rcp td:first-child{color:#587068;width:38%}.rsg{margin-top:36px;text-align:right;font-size:14px;border-top:1px dashed #999;padding-top:8px}
+@media print{body>*:not(#rcm){display:none!important}#rcm{position:static!important;background:#fff!important;padding:0!important}.noprint{display:none!important}.rcp{border-color:#000}}
+.alert.note{background:var(--sg)}.alert.note .btn{color:var(--sg)}
+</style>
+</head>
+<body>
+
+<!-- Animated welcome splash -->
+<div id="splash" role="button" tabindex="0" aria-label="Welcome to Kurukunda’s Heights. Press to enter." onclick="openGate()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGate()}">
+  <div class="sp-in">
+    <div class="sp-tower"><div class="tower" id="tower2" aria-hidden="true"></div><div class="base"><div class="gate"><i class="dl"></i><i class="dr"></i></div></div></div>
+    <h1 class="sp-name" id="spn" aria-hidden="true"></h1>
+    <div class="pills sp-pills"><span class="pill s">SmartGate · Security</span><span class="pill c">Society360 · Apartment management</span></div>
+    <p class="sp-tap">Tap anywhere to enter</p>
+  </div>
+</div>
+
+<!-- Roles page -->
+<div id="welcome" class="hide">
+ <div class="wg">
+  <div>
+    <div class="wk"><span class="kh">KH</span>Kurukunda’s Heights</div>
+    <div class="pills"><span class="pill s">SmartGate · Security</span><span class="pill c">Society360 · Apartment management</span></div>
+    <h1>Choose your portal</h1>
+    <p class="sub">Sign in as a resident, security guard or committee member to open your Kurukunda’s Heights portal.</p>
+    <p id="cw" class="sub" style="font-size:14px;margin:0 0 10px"></p><button id="cwb" class="btn sm o hide" onclick="retryCloud()" style="margin:0 0 14px">Check connection again</button>
+    <div class="roles">
+      <div class="rc"><div><b>Resident</b><small>Visitors, dues, complaints, bookings</small></div>
+        <div class="acts"><select id="wf" aria-label="Your flat"></select><input id="wpn" type="password" inputmode="numeric" maxlength="4" placeholder="PIN" aria-label="Your flat PIN" autocomplete="off" style="width:78px;padding:9px 10px"><button class="btn gold" onclick="enter('res')">Enter</button></div></div>
+      <div class="rc"><div><b>Security guard</b><small>Gate desk, entry codes, SOS alerts</small></div><div class="acts"><input id="gpn" type="password" inputmode="numeric" maxlength="4" placeholder="PIN" aria-label="Security desk PIN" autocomplete="off" style="width:78px;padding:9px 10px"><button class="btn gold" onclick="enter('guard')">Enter</button></div></div>
+      <div class="rc"><div><b>Committee</b><small>Collections, complaints, notices. First time: create a 4-digit passcode.</small></div><div class="acts"><input id="cpn" type="password" inputmode="numeric" maxlength="4" placeholder="Passcode" aria-label="Committee passcode" autocomplete="off" style="width:104px;padding:9px 10px"><button class="btn gold" onclick="enter('adm')">Enter</button></div></div>
+    </div>
+  </div>
+  <div class="tw"><div class="tower" id="tower" aria-hidden="true"></div><div class="base"><div class="arch"></div></div></div>
+ </div>
+</div>
+
+<div id="cf" class="hide" role="dialog" aria-modal="true" aria-labelledby="cft" style="position:fixed;inset:0;z-index:300;background:rgba(8,42,36,.72);display:grid;place-items:center;padding:20px">
+  <div class="card" style="max-width:380px;width:100%;text-align:center">
+    <h3 id="cft">Confirm the flat</h3><p id="cfw" class="empty" style="margin:6px 0 0"></p>
+    <div id="cff" style="font:800 54px Outfit,sans-serif;color:var(--ink);margin:8px 0 0"></div>
+    <div id="cfn" style="font-weight:600"></div>
+    <button class="btn g full" id="cfy" onclick="cfYes()">Yes, notify this flat</button>
+    <button class="btn o full" onclick="cfNo()">Change flat</button>
+  </div>
+</div>
+<div id="idm" class="hide" role="dialog" aria-modal="true" aria-labelledby="idt" style="position:fixed;inset:0;z-index:300;background:rgba(8,42,36,.72);display:grid;place-items:center;padding:20px">
+  <div class="card" style="max-width:400px;width:100%"><h3 id="idt">Check the guest’s ID</h3><p id="idi" class="empty" style="margin:6px 0 0"></p>
+    <label for="idk">ID shown by the guest</label><select id="idk"><option>Aadhaar</option><option>Driving licence</option><option>Voter ID</option><option>Passport</option><option>Other photo ID</option></select>
+    <label for="id4">Last 4 digits of the ID</label><input id="id4" inputmode="numeric" maxlength="4" autocomplete="off">
+    <button class="btn g full" onclick="idYes()">Name matches. Continue</button>
+    <button class="btn r full" onclick="idNo()">Does not match. Refuse entry</button>
+    <button class="btn o full" onclick="idCancel()">Cancel</button></div>
+</div>
+<div id="rpm" class="hide" role="dialog" aria-modal="true" aria-labelledby="rpt" style="position:fixed;inset:0;z-index:300;background:rgba(8,42,36,.72);display:grid;place-items:center;padding:20px">
+  <div class="card" style="max-width:400px;width:100%"><h3 id="rpt">Record rent received</h3><p id="rpw" class="empty" style="margin:6px 0 0"></p>
+    <label for="rpd">Payment mode</label><select id="rpd"><option>Cash</option><option>UPI</option><option>Bank transfer</option><option>Cheque</option></select>
+    <label for="rpr">Reference or transaction no. (optional)</label><input id="rpr" autocomplete="off">
+    <button class="btn g full" onclick="savePay()">Save and create receipt</button><button class="btn o full" onclick="$('rpm').classList.add('hide')">Cancel</button></div>
+</div>
+<div id="rcm" class="hide" role="dialog" aria-modal="true" aria-label="Rent receipt" style="position:fixed;inset:0;z-index:310;background:rgba(8,42,36,.72);display:grid;place-items:center;padding:20px;overflow:auto">
+  <div style="max-width:440px;width:100%"><div id="rcb"></div><div class="acts noprint" style="margin-top:12px;justify-content:center"><button class="btn gold" onclick="window.print()">Print or save as PDF</button><button class="btn o" onclick="shareRc()">Share</button><button class="btn o" onclick="$('rcm').classList.add('hide')">Close</button></div></div>
+</div>
+<!-- Portal -->
+<div id="site" class="hide">
+<nav><div class="wrap">
+  <div class="brand"><span class="kh">KH</span>Kurukunda’s Heights</div>
+  <div class="seg"><button id="mSG" onclick="setMod('sg')">SmartGate</button><button id="mSC" onclick="setMod('sc')">Society360</button></div>
+  <div class="me"><span class="pulse" title="Live"></span><small id="cs" style="color:var(--mute);font-size:13px"></small><span id="who"></span><button class="btn o sm" onclick="leave()">Switch role</button></div>
+</div></nav>
+
+<main><div class="wrap">
+  <div class="mh"><h2 id="mt"></h2><span class="mtag" id="mg"></span></div>
+  <p class="md" id="md"></p>
+  <div class="stats"><div class="stat"><b id="s1">0</b><span id="l1"></span></div><div class="stat"><b id="s2">0</b><span id="l2"></span></div><div class="stat"><b id="s3">0</b><span id="l3"></span></div></div>
+  <div id="tabs" class="seg"></div>
+  <div id="alerts"></div>
+
+  <div id="sgG" class="cols hide">
+    <div class="stack">
+      <div class="card"><h3>Delivery in one tap</h3><p class="empty" style="margin:0">Pick the flat, tap the company, tick the check, then notify. A rider is cleared automatically only if the resident said they expect that company right now. Otherwise the resident is asked.</p>
+        <label for="gf2">Delivering to flat</label><select id="gf2" class="fs"></select>
+        <div class="acts" id="gchips" style="margin-top:12px"></div><div id="gsel" class="empty" style="margin-top:10px" aria-live="polite">Tap a company</div><label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;margin-top:12px"><input type="checkbox" id="gdv" style="width:auto;margin-top:4px"> Rider showed the order for this flat and a company ID badge</label><button class="btn b full" onclick="quickDel()">Notify flat</button><div id="dotp" class="otp hide" aria-live="polite"></div></div>
+      <div class="card"><h3>Other visitor at the gate</h3>
+                <label for="gn">Visitor name</label><input id="gn" placeholder="e.g. Ravi Kumar" autocomplete="off">
+        <label for="gf">Visiting flat</label><select id="gf" class="fs"></select>
+        <label for="gp">Purpose</label><select id="gp" class="pp"></select>
+        <button class="btn b full" onclick="notify()">Ask resident to approve</button><div id="motp" class="otp hide" aria-live="polite"></div></div>
+      <div class="card"><h3>Entry code check</h3>
+        <label for="gc">4-digit code from visitor</label><input id="gc" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off">
+        <button class="btn g full" onclick="verify()">Check code</button><div id="gmsg" class="empty" style="margin-top:8px" aria-live="polite"></div></div>
+    </div>
+    <div class="stack"><div class="card"><h3>Expected deliveries</h3><div id="gexp"></div></div><div class="card"><h3>Visitors today</h3><div id="glist"></div></div></div>
+  </div>
+
+  <div id="sgC" class="hide"><div class="card"><h3>Gate log</h3><div id="clog"></div></div></div>
+
+  <div id="sgR" class="cols hide">
+    <div class="stack">
+      <div class="card"><h3>Emergency</h3><button id="sos" class="btn sos full" onclick="sos()">Send SOS to security</button><div id="sosmsg" class="empty" style="margin-top:8px" aria-live="polite"></div></div>
+      <div class="card"><h3>Account security</h3><p class="empty" style="margin:4px 0 0">If you think someone else is using your flat’s PIN, lock it now. Every entry code is cancelled and the guard is alerted. The committee issues a new PIN after checking your identity.</p><button id="lkb" class="btn o full" onclick="lockFlat()">Lock access to my flat</button></div>
+      <div class="card"><h3>Expecting someone?</h3>
+        <label for="rn">Visitor name</label><input id="rn" placeholder="e.g. Aunt Lakshmi" autocomplete="off">
+        <label for="rp">Purpose</label><select id="rp" class="pp"></select>
+        <label for="rv">Code valid for</label><select id="rv"><option value="2">2 hours</option><option value="6" selected>6 hours</option><option value="24">24 hours</option></select><label id="rskl" class="hide" style="display:flex;align-items:center;gap:8px;font-weight:500"><input type="checkbox" id="rsk" style="width:auto"> Trusted helper or cab: let in without asking me again</label><p class="empty" id="rskn" style="font-size:14px;margin:10px 0 0">Guests must show a photo ID at the gate, and you will be asked to confirm before they enter.</p><button class="btn g full" onclick="preapprove()">Create entry code</button></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>Waiting for your decision</h3><div id="rpend"></div></div>
+      <div class="card"><h3>My visitors</h3><div id="rlist"></div></div>
+    </div>
+  </div>
+
+  <div id="scR" class="cols hide">
+    <div class="stack">
+      <div class="card"><h3>Maintenance dues</h3><div id="dues"></div></div>
+      <div class="card"><h3>Raise a complaint</h3>
+        <label for="cc">Category</label><select id="cc"><option>Plumbing</option><option>Electrical</option><option>Lift</option><option>Parking</option><option>Cleanliness</option><option>Noise</option></select>
+        <label for="ct">What is the issue?</label><input id="ct" placeholder="e.g. Water leak near the stairs" autocomplete="off">
+        <button class="btn g full" onclick="complain()">Submit complaint</button></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>Notice board</h3><div id="rnot"></div></div>
+      <div class="card"><h3>Book an amenity</h3>
+        <label for="ba">Amenity</label><select id="ba"><option>Clubhouse</option><option>Party hall</option><option>Gym slot</option><option>Terrace garden</option></select>
+        <label for="bd">Date</label><input id="bd" type="date">
+        <label for="bs">Time slot</label><select id="bs"><option>Morning 6 am to 10 am</option><option>Afternoon 12 pm to 4 pm</option><option>Evening 5 pm to 9 pm</option></select>
+        <button class="btn g full" onclick="book()">Request booking</button></div>
+      <div class="card"><h3>My requests</h3><div id="rreq"></div></div>
+    </div>
+  </div>
+
+  <div id="scA" class="cols hide">
+    <div class="stack">
+      <div class="card"><h3>December collection</h3><div id="coll"></div></div>
+      <div class="card"><h3>Post a notice</h3>
+        <label for="nt">Title</label><input id="nt" placeholder="e.g. Lift maintenance on Monday" autocomplete="off">
+        <label for="nb">Details</label><input id="nb" placeholder="What residents need to know" autocomplete="off">
+        <button class="btn g full" onclick="notice()">Publish notice</button></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>Complaints</h3><div id="acomp"></div></div>
+      <div class="card"><h3>Booking requests</h3><div id="abook"></div></div>
+    </div>
+  </div>
+
+  
+  <div id="pRn" class="cols hide">
+    <div class="stack">
+      <div class="card"><h3>Add a tenant</h3>
+        <label for="rtf">Flat</label><select id="rtf" class="fs"></select>
+        <label for="rtn">Tenant name</label><input id="rtn" autocomplete="off">
+        <label for="rtp">Phone</label><input id="rtp" inputmode="tel" maxlength="10" autocomplete="off">
+        <label for="rta">Monthly rent in ₹</label><input id="rta" inputmode="numeric" placeholder="e.g. 12000">
+        <label for="rts">Rent starts from</label><input id="rts" type="month">
+        <button class="btn g full" onclick="addTen()">Add tenant</button></div>
+      <div class="card"><h3>Rent summary</h3><div id="rsum"></div></div>
+    </div>
+    <div class="card"><h3>Tenant rent and receipts</h3><div id="rtl"></div></div>
+  </div>
+  <div id="pRr" class="hide"><div class="card"><h3>My rent</h3><p class="empty" style="margin:4px 0 0">The committee records each rent payment and creates your receipt. You can open and print it here.</p><div id="mrl"></div></div></div>
+  <div id="pTr" class="hide"><div class="card"><h3>Expecting a delivery?</h3><p class="empty" style="margin:0 0 12px">Tell us which company you expect. Only then, and only for the time you choose, is that company’s rider cleared at the gate. At any other time the guard asks you first, so nobody gets in just by saying “I am from Swiggy”.</p><label for="wdur">Cleared for</label><select id="wdur"><option value="30">30 minutes</option><option value="60" selected>1 hour</option><option value="120">2 hours</option></select><div class="acts" id="trl" style="margin-top:12px"></div></div>
+<div class="card" style="margin-top:16px"><h3>Leave at the gate</h3><p class="empty" style="margin:0 0 12px">The guard takes the parcel and no rider comes in. This is the safest option.</p><div id="lgr"></div></div></div>
+  <div id="pVh" class="cols hide">
+    <div class="stack">
+      <div class="card"><h3>Log a vehicle</h3>
+        <label for="vn">Vehicle number</label><input id="vn" placeholder="e.g. AP 21 AB 1234" autocomplete="off">
+        <label for="vf">Visiting flat</label><select id="vf" class="fs"></select>
+        <label for="vt">Type</label><select id="vt"><option>Car</option><option>Bike</option><option>Auto / cab</option><option>Truck</option></select>
+        <button class="btn b full" onclick="vIn()">Vehicle in</button></div>
+      <div class="card"><h3>Parcel received</h3>
+        <label for="pf">For flat</label><select id="pf" class="fs"></select>
+        <label for="pc">Courier or sender</label><input id="pc" placeholder="e.g. Amazon" autocomplete="off">
+        <button class="btn g full" onclick="pIn()">Record parcel</button></div>
+    </div>
+    <div class="stack"><div class="card"><h3>Vehicles</h3><div id="vlist"></div></div><div class="card"><h3>Parcels at the gate</h3><div id="pclist"></div></div></div>
+  </div>
+  <div id="pDh" class="hide"><div class="card"><h3>Daily help</h3><p class="empty" style="margin:0">Residents register their helpers. Check them in and out here.</p><div id="dhlist"></div></div></div>
+  <div id="pSh" class="cols hide">
+    <div class="stack" id="shf"><div class="card"><h3>Shift handover note</h3><label for="sn">Note for the next shift</label><input id="sn" placeholder="e.g. Gate 2 light is not working" autocomplete="off"><button class="btn b full" onclick="shNote()">Save note</button></div></div>
+    <div class="card"><h3>Handover log</h3><div id="shlist"></div></div>
+  </div>
+  <div id="pRp" class="cols hide">
+    <div class="card"><h3>Register daily help</h3><label for="hn">Name</label><input id="hn" placeholder="e.g. Lakshmi" autocomplete="off"><label for="hr">Role</label><select id="hr"><option>Maid</option><option>Cook</option><option>Driver</option><option>Nanny</option><option>Other</option></select><button class="btn g full" onclick="addHelp()">Register</button></div>
+    <div class="stack"><div class="card"><h3>My parcels</h3><div id="mpl"></div></div><div class="card"><h3>My daily help</h3><div id="mdh"></div></div></div>
+  </div>
+  <div id="pPl" class="cols hide">
+    <div class="card" id="plf"><h3>Create a poll</h3><label for="pq">Question</label><input id="pq" placeholder="e.g. Repaint the building this year?" autocomplete="off"><label for="po">Options, separated by commas</label><input id="po" value="Yes, No"><button class="btn g full" onclick="addPoll()">Publish poll</button></div>
+    <div class="card"><h3>Polls and AGM votes</h3><div id="pllist"></div></div>
+  </div>
+  <div id="pAc" class="cols hide">
+    <div class="stack"><div class="card"><h3>Accounts summary</h3><div id="acs"></div></div>
+      <div class="card"><h3>Add expense</h3><label for="ec">Category</label><select id="ec"><option>Security</option><option>Housekeeping</option><option>Electricity</option><option>Water</option><option>Repairs</option><option>Lift</option><option>Other</option></select><label for="ea">Amount in ₹</label><input id="ea" inputmode="numeric" placeholder="e.g. 8500"><label for="ex">Note</label><input id="ex" placeholder="Optional" autocomplete="off"><button class="btn g full" onclick="addExp()">Add expense</button></div></div>
+    <div class="card"><h3>Expenses</h3><div id="exlist"></div></div>
+  </div>
+  <div id="pDr" class="cols hide">
+    <div class="card" id="drf"><h3>My details</h3><label for="dn">Name</label><input id="dn" autocomplete="off"><label for="dp">Phone</label><input id="dp" inputmode="tel" autocomplete="off"><label for="dk">I am</label><select id="dk"><option>Owner</option><option>Tenant</option></select><button class="btn g full" onclick="saveDir()">Save my details</button></div>
+    <div class="card"><h3>Resident directory</h3><div id="drlist"></div></div>
+  </div>
+  <div id="pFa" class="cols one hide"><div class="card"><h3>Flat access PINs</h3><p class="empty" style="margin:4px 0 0">Each flat has its own PIN, and the security desk has one too. Hand a PIN to the resident in person after checking their ID. Without it nobody can open that portal, so nobody can pre-approve guests in someone else's name.</p><div id="pinbox" class="otp hide" aria-live="polite"></div><div id="fal"></div></div></div>
+  <div id="pVd" class="cols hide">
+    <div class="card" id="vdf"><h3>Add vendor or staff</h3><label for="vm">Name</label><input id="vm" autocomplete="off"><label for="vs">Service</label><input id="vs" placeholder="e.g. Plumber, Lift service" autocomplete="off"><label for="vp">Phone</label><input id="vp" inputmode="tel" autocomplete="off"><button class="btn g full" onclick="addVen()">Add</button></div>
+    <div class="card"><h3>Vendors and staff</h3><div id="vdlist"></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Community activity</h3><div id="feed" class="feed"></div></div>
+</div></main>
+
+<footer><div class="wrap"><div><b>Kurukunda’s Heights</b><br>SmartGate · Society360</div><div>Safer gates. Simpler living.<br>© 2026 Kurukunda’s Heights Residents’ Association</div></div></footer>
+</div>
+
+<script>
+const KEY='kheights-v1',FLATS=['A-101','A-102','A-103','A-104','B-201','B-202','B-203','B-204','C-301','C-302'],PURP=['Guest','Delivery','Cab / ride','Maid / cook','Service / repair'],MON=['Oct 2026','Nov 2026','Dec 2026'],AMT=2500;
+const LBL={expected:'Expected',pending:'Pending',approved:'Approved',denied:'Declined',in:'Inside',out:'Left',open:'Open',progress:'In progress',done:'Resolved',paid:'Paid',held:'At the gate',collected:'Collected',away:'Not in',verified:'Verified',rejected:'Rejected',wrongflat:'Wrong flat',expired:'Expired',cancelled:'Cancelled'};
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tm=t=>new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),dt=t=>new Date(t).toLocaleDateString([],{day:'numeric',month:'short'}),uid=()=>Math.random().toString(36).slice(2,9),rs=n=>'₹'+n.toLocaleString('en-IN');
+const def=()=>({v:[],a:[],f:[],c:[],b:[],p:{},tr:{},wn:{},lg:{},rt:[],rp:[],vh:[],pk:[],pn:{},lk:{},dh:[],sh:[],pl:[],ex:[],dr:{},vd:[],n:[{id:'n1',title:'Water tank cleaning on Saturday',body:'Supply pauses from 10 am to 1 pm. Please store water in advance.',t:Date.now()-864e5},{id:'n2',title:'Welcome to Society360',body:'Pay maintenance, raise complaints and book amenities from here.',t:Date.now()-1728e5}]});
+function load(){try{return Object.assign(def(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){return def()}}
+let ch=null;try{ch=new BroadcastChannel(KEY)}catch(e){}
+let role='',mod='sg',tab='main',flat=FLATS[0],S=load(),armed=false,actx=null,tt;
+const VIEW={res:{sg:'sgR',sc:'scR'},guard:{sg:'sgG',sc:'sgG'},adm:{sg:'sgC',sc:'scA'}};
+const view=()=>VIEW[role][mod];
+const paid=(f,m)=>S.p[f+'|'+m]!==undefined?S.p[f+'|'+m]:m!=='Dec 2026';
+const snap=()=>({sgG:()=>S.a.filter(x=>!x.ack).length+S.v.filter(x=>x.status==='wrongflat').length,sgC:()=>0,sgR:()=>S.v.filter(x=>x.flat===flat&&x.status==='pending').length,scR:()=>S.n.length,scA:()=>S.c.filter(x=>x.status==='open').length+S.b.filter(x=>x.status==='pending').length}[view()]());
+const MSG={sgG:'New alert at the gate desk',sgR:'A visitor is waiting for you',scR:'New notice from the committee',scA:'New complaint or booking request',sgC:''};
+function save(msg){if(msg){S.f.unshift({t:Date.now(),m:msg});S.f=S.f.slice(0,60)}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{ch&&ch.postMessage('u')}catch(e){}cloudPush();render()}
+function sync(){if(!role){S=load();return}const b=snap();S=load();if(snap()>b){beep();toast(MSG[view()])}render()}
+addEventListener('storage',e=>{if(e.key===KEY)sync()});if(ch)ch.onmessage=sync;
+/* Cloud storage: Supabase (Postgres) over HTTPS. This browser keeps an offline copy. */
+const SB_URL='https://hzrldjzadvxskjzaeeha.supabase.co';   /* Supabase Project URL, e.g. https://abcdxyz.supabase.co */
+const SB_KEY='sb_publishable_7sTA_H6ycyJRLe1jQv0loQ_WEum2i21';   /* Supabase anon (public) key or publishable key */
+const CLOUD_ON=!!(SB_URL&&SB_KEY),SB=SB_URL.replace(/\/+$/,'')+'/rest/v1/kheights';
+const SBH=SB_KEY.startsWith('sb_')?{apikey:SB_KEY}:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY};
+const ARR=['v','a','f','c','b','vh','pk','dh','sh','pl','ex','vd','n','rt','rp'];
+const cj=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0)):v);
+const hs=t=>{let h=0;for(const c of String(t))h=(Math.imul(31,h)+c.charCodeAt(0))|0;return (h>>>0).toString(36)};
+const rk=x=>x.id!==undefined?String(x.id):'t'+x.t+'_'+hs(x.m);
+const isO=v=>v&&typeof v==='object'&&!Array.isArray(v),cl=v=>JSON.parse(JSON.stringify(v));
+function prune(v){if(Array.isArray(v)){const a=v.map(prune).filter(x=>x!==undefined);return a.length?a:undefined}if(isO(v)){const o={};for(const k in v){const p=prune(v[k]);if(p!==undefined)o[k]=p}return Object.keys(o).length?o:undefined}return v===null?undefined:v}
+function toRemote(st){const r={};for(const k in st){const v=st[k];if(ARR.includes(k)&&Array.isArray(v)){const o={};v.forEach(x=>{o[rk(x)]=x});r[k]=o}else r[k]=v}return prune(r)||{}}
+function fromRemote(r){const st=def();for(const k in r)st[k]=ARR.includes(k)?Object.values(r[k]||{}).sort((a,b)=>(b.t||0)-(a.t||0)):r[k];st.pl.forEach(x=>{x.votes=x.votes||{}});return st}
+function diff(a,b){const p={};for(const k of new Set([...Object.keys(a),...Object.keys(b)])){const x=a[k],y=b[k];if(isO(x)||isO(y)){const X=isO(x)?x:{},Y=isO(y)?y:{};for(const q of new Set([...Object.keys(X),...Object.keys(Y)]))if(cj(X[q])!==cj(Y[q]))p[k+'/'+q]=Y[q]===undefined?null:Y[q]}else if(cj(x)!==cj(y))p[k]=y===undefined?null:y}return p}
+function applyPatch(v,p){for(const path in p){const i=path.indexOf('/'),k=i<0?path:path.slice(0,i),q=i<0?null:path.slice(i+1),val=p[path];if(q===null){if(val===null)delete v[k];else v[k]=val}else{v[k]=v[k]||{};if(val===null){delete v[k][q];if(!Object.keys(v[k]).length)delete v[k]}else v[k][q]=val}}return v}
+async function sbFail(r){let m='';try{const j=await r.json();m=j.message||j.hint||''}catch(_){}return new Error('HTTP '+r.status+(m?': '+m:''))}
+async function sbRows(){const rows=[];for(let o=0;;o+=1000){const r=await fetch(SB+'?select=path,value&order=path&limit=1000&offset='+o,{headers:SBH,cache:'no-store',signal:AbortSignal.timeout?AbortSignal.timeout(8000):undefined});if(!r.ok)throw await sbFail(r);const a=await r.json();rows.push(...a);if(a.length<1000)break}return rows}
+function rowsToView(rows){const v={};rows.forEach(({path,value})=>{const i=path.indexOf('/');if(i<0)v[path]=value;else{const k=path.slice(0,i);(v[k]=v[k]||{})[path.slice(i+1)]=value}});return prune(v)||{}}
+const SHK=KEY+'-shadow';
+function ldShadow(){try{return JSON.parse(localStorage.getItem(SHK))}catch(e){return null}}
+function svShadow(){try{localStorage.setItem(SHK,JSON.stringify(shadow))}catch(e){}}
+function onlyNew(rem,p){const o={};for(const path in p){if(p[path]===null)continue;const i=path.indexOf('/'),k=i<0?path:path.slice(0,i),q=i<0?null:path.slice(i+1);const ex=q===null?rem[k]!==undefined:!!(rem[k]&&rem[k][q]!==undefined);if(!ex)o[path]=p[path]}return o}
+let cloudErr='';
+const why=e=>/HTTP 404|PGRST205|does not exist/i.test(e)?'The Supabase table is missing. Run the SQL setup in Supabase.':/HTTP 40[13]|JWT|apikey|permission|policy/i.test(e)?'Supabase refused the request. Re-run the SQL setup and check the project URL and key.':/Failed to fetch|fetch failed|NetworkError|Load failed|abort|timeout|network/i.test(e)?'No internet, or this page is open inside an app preview that blocks network access. Open the hosted link in Chrome or Safari.':/HTTP 5\d\d/.test(e)?'Supabase is temporarily unavailable. Try again in a minute.':'Unexpected error.';
+function retryCloud(){setSync(null);pull()}
+let shadow=ldShadow(),shadowKnown=!!shadow,cloudTried=false,cloudReady=false,pushing=false,again=false,pt=0,pq=0;shadow=shadow||{};
+function setSync(ok){const e=$('cs');if(e)e.textContent=!CLOUD_ON?'Saved on this device only':ok===null?'Connecting to cloud…':ok?'Saved to cloud':'Offline: saved on this device';const w=$('cw');if(w)w.textContent=!CLOUD_ON?'Cloud storage is off. Data is saved only on this device.':ok===null?'Connecting to your community data… please wait a moment.':ok?'Connected. Everything you save is stored online.':'Cannot reach the cloud. '+why(cloudErr)+(cloudErr?' ['+cloudErr+']':'');const b=$('cwb');if(b)b.classList.toggle('hide',!(CLOUD_ON&&ok===false))}
+function cloudPush(){if(!CLOUD_ON)return;clearTimeout(pt);pt=setTimeout(doPush,200)}
+async function doPush(){if(!shadowKnown){clearTimeout(pt);pt=setTimeout(doPush,4000);pull();return}if(pushing){again=true;return}pushing=true;
+  try{const patch=diff(shadow,toRemote(S)),ks=Object.keys(patch);if(ks.length){
+    const up=ks.filter(k=>patch[k]!==null).map(k=>({path:k,value:patch[k],updated_at:new Date().toISOString()})),del=ks.filter(k=>patch[k]===null);
+    for(let i=0;i<up.length;i+=200){const r=await fetch(SB+'?on_conflict=path',{method:'POST',headers:{...SBH,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(up.slice(i,i+200))});if(!r.ok)throw await sbFail(r)}
+    for(let i=0;i<del.length;i+=40){const list=del.slice(i,i+40).map(x=>'"'+x.replace(/"/g,'\\"')+'"').join(',');const r=await fetch(SB+'?path=in.('+encodeURIComponent(list)+')',{method:'DELETE',headers:SBH});if(!r.ok)throw await sbFail(r)}
+    shadow=applyPatch(cl(shadow),patch);svShadow()}setSync(true)}
+  catch(e){cloudErr=String(e&&e.message||e);setSync(false);clearTimeout(pt);pt=setTimeout(doPush,8000)}
+  pushing=false;if(again){again=false;doPush()}}
+async function pull(){if(!CLOUD_ON)return;
+  try{const remote=rowsToView(await sbRows());
+    const mine=toRemote(S),pend=shadowKnown?diff(shadow,mine):onlyNew(remote,diff(remote,mine)),view=applyPatch(cl(remote),pend);shadow=remote;shadowKnown=true;svShadow();cloudReady=true;cloudTried=true;cloudErr='';setSync(true);
+    if(cj(view)!==cj(mine)){try{localStorage.setItem(KEY,JSON.stringify(fromRemote(view)))}catch(e){}sync()}
+    if(Object.keys(pend).length)cloudPush()}
+  catch(e){cloudErr=String(e&&e.message||e);cloudTried=true;setSync(false)}}
+const pullSoon=()=>{clearTimeout(pq);pq=setTimeout(pull,250)};
+function cloudStart(){setSync(CLOUD_ON?null:false);if(!CLOUD_ON)return;pull();setTimeout(()=>{if(!cloudTried){cloudTried=true;setSync(false)}},9000);
+  try{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';sc.onload=()=>{try{window.supabase.createClient(SB_URL,SB_KEY).channel('kh').on('postgres_changes',{event:'*',schema:'public',table:'kheights'},pullSoon).subscribe()}catch(e){}};document.head.appendChild(sc)}catch(e){}
+  setInterval(pull,5000);addEventListener('online',()=>{pull();doPush()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()})}
+
+function beep(){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();[0,.25].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(actx.destination);o.start(actx.currentTime+d);o.stop(actx.currentTime+d+.15)})}catch(e){}}
+function toast(m){if(!m)return;let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3500)}
+const hash=(f,p)=>{let a=0xdeadbeef,b=0x41c6ce57;const t='kh|'+f+'|'+p;for(let i=0,c;i<t.length;i++){c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return String(4294967296*(2097151&b)+(a>>>0))};
+function pinOk(key,id,label){S=load();const p=$(id).value.trim(),h=S.pn[key],L=S.lk[key]||{n:0,until:0},sv=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cloudPush()};
+  if(!h){if(key==='COMMITTEE'){if(CLOUD_ON&&!cloudReady){toast('Cannot reach the cloud, so a new passcode cannot be created safely. '+why(cloudErr)+'');return false}if(!/^\d{4}$/.test(p)){$(id).focus();toast('First time: type a new 4-digit passcode, then tap Enter');return false}S.pn[key]={h:hash(key,p),t:Date.now()};sv();$(id).value='';toast('Committee passcode created. Remember it.');return true}toast(`No PIN has been issued for ${label} yet. Ask the committee.`);return false}
+  if(L.until>Date.now()){toast(`Too many wrong tries. Try again in ${Math.ceil((L.until-Date.now())/60000)} min.`);return false}
+  if(hash(key,p)!==h.h){L.n=(L.n||0)+1;S.fa=S.fa||{};S.fa[key]=(S.fa[key]||0)+1;if(L.n>=3){L.until=Date.now()+3e5;L.n=0;S.f.unshift({t:Date.now(),m:`Security alert: 3 wrong PIN attempts for ${label}. Locked for 5 minutes.`})}S.lk[key]=L;sv();toast(L.until>Date.now()?'Too many wrong tries. Locked for 5 minutes.':'Wrong PIN');return false}
+  delete S.lk[key];const bad=(S.fa||{})[key];if(bad){delete S.fa[key];S.f.unshift({t:Date.now(),m:`${bad} wrong PIN attempt(s) were made on ${label} before this sign-in.`});setTimeout(()=>toast(`Warning: ${bad} wrong PIN attempt(s) were made on ${label} since the last sign-in. If it was not you, tell the committee.`),900)}sv();$(id).value='';return true}
+function issuePin(k){const pin=String(Math.floor(1000+Math.random()*9000)),nm=k==='GUARD'?'the security desk':'flat '+k;S.pn[k]={h:hash(k,pin),t:Date.now()};delete S.lk[k];const b=$('pinbox');b.innerHTML=`<small>New PIN for ${nm}</small><b>${pin}</b><small>Shown only now. Give it in person after checking identity.</small>`;b.classList.remove('hide');save(`Committee issued a new access PIN for ${nm}.`)}
+function pins(){const row=(k,t)=>`<div class="row"><div><b>${t}</b><small>${S.pn[k]?'PIN issued '+dt(S.pn[k].t):'No PIN yet'}</small></div><div class="acts">${S.pn[k]?'<span class="tag t-approved">Active</span>':'<span class="tag t-open">Not issued</span>'}<button class="btn sm ${S.pn[k]?'o':'g'}" onclick="issuePin('${k}')">${S.pn[k]?'Reset PIN':'Issue PIN'}</button></div></div>`;$('fal').innerHTML=row('GUARD','Security desk')+FLATS.map(f=>row(f,'Flat '+f)).join('')}
+function enter(r){if(CLOUD_ON&&!cloudTried){toast('Connecting to your community data… try again in a moment.');return}if(r==='res'&&!pinOk($('wf').value,'wpn','flat '+$('wf').value))return;if(r==='guard'&&!pinOk('GUARD','gpn','the security desk'))return;if(r==='adm'&&!pinOk('COMMITTEE','cpn','the committee'))return;role=r;if(r==='res')flat=$('wf').value;mod=r==='adm'?'sc':'sg';tab='main';S=load();const w=$('welcome');w.classList.add('out');setTimeout(()=>w.classList.add('hide'),450);$('site').classList.remove('hide');scrollTo(0,0);render()}
+function leave(){role='';armed=false;const w=$('welcome');w.classList.remove('hide');requestAnimationFrame(()=>w.classList.remove('out'));$('site').classList.add('hide')}
+const setMod=m=>{mod=m;tab='main';render()},setTab=t=>{tab=t;render()};const val=id=>$(id).value.trim();
+
+/* SmartGate */
+function notify(){const n=val('gn');if(!n){$('gn').focus();return}askFlat($('gf').value,`${n} · ${$('gp').value}`,notifyGo)}
+function notifyGo(){const n=val('gn');const f=$('gf').value,p=$('gp').value,co=COS.find(c=>n.toLowerCase().includes(c.toLowerCase())),auto=false,o=newOtp();S.v.unshift({id:uid(),name:n,flat:f,purpose:p,status:auto?'approved':'pending',otp:o,t:Date.now()});$('gn').value='';showOtp('motp',n,f,o);save(auto?`${f} auto-approved ${n} (trusted ${co} delivery).`:`${n} (${p}) is at the gate for ${f}. Waiting for resident.`)}
+let idV=null;
+function verify(){const c=val('gc'),v=S.v.find(x=>x.status==='expected'&&x.code===c),m=$('gmsg');if(!v){m.textContent='No active pre-approved visitor matches that code.';return}if(v.exp&&v.exp<Date.now()){m.textContent=`That code expired at ${tm(v.exp)}. Ask the resident for a new one.`;return}m.textContent='';idV=v.id;const d=S.dr[v.flat];$('idi').textContent=`Pre-approved guest ${v.name} for ${v.flat}.${d?` Resident: ${d.name}${d.phone?', '+d.phone:''}.`:''} Ask for a photo ID and match the name.`;$('id4').value='';$('idm').classList.remove('hide');$('id4').focus()}
+function idYes(){const v=S.v.find(x=>x.id===idV),k=val('id4');if(!v)return;if(!/^\d{4}$/.test(k)){$('id4').focus();toast('Enter the last 4 digits of the ID');return}v.idt=$('idk').value;v.id4=k;v.status=v.skip?'approved':'pending';v.t=Date.now();idV=null;$('idm').classList.add('hide');$('gc').value='';$('gmsg').textContent=v.skip?`Valid: ${v.name} for ${v.flat}. Let them in.`:`ID recorded. Waiting for ${v.flat} to confirm ${v.name}.`;save(`${v.name} arrived with a valid code for ${v.flat}. ${v.idt} ending ${k} checked.${v.skip?'':' Waiting for the resident to confirm.'}`)}
+function idNo(){const v=S.v.find(x=>x.id===idV);if(!v)return;v.status='denied';v.t=Date.now();idV=null;$('idm').classList.add('hide');$('gc').value='';$('gmsg').textContent='Entry refused. The resident has been told.';save(`Entry refused for ${v.name} (${v.flat}): the name did not match the ID.`)}
+function idCancel(){idV=null;$('idm').classList.add('hide')}
+function setStatus(id,st){const v=S.v.find(x=>x.id===id);if(!v)return;const prevS=v.status;v.status=st;v.t=Date.now();if(st==='denied'&&(v.code||(v.purpose==='Delivery'&&prevS==='approved')))S.a.unshift({id:uid(),flat:v.flat,name:v.name,t:Date.now(),ack:false,kind:'misuse'});save({in:`${v.name} entered to ${v.flat}.`,out:`${v.name} left ${v.flat}.`,approved:`${v.flat} approved ${v.name}.`,denied:`${v.flat} declined ${v.name}.`,wrongflat:`${v.flat} says ${v.name} is not for them. Guard, please recheck the flat.`,cancelled:`${v.flat} cancelled the entry code for ${v.name}.`}[st])}
+function ack(id){const a=S.a.find(x=>x.id===id);if(a){a.ack=true;save(`Guard acknowledged the alert for ${a.flat}.`)}}
+const SKIPOK=['Maid / cook','Cab / ride'];
+function skT(){const ok=SKIPOK.includes($('rp').value);$('rskl').classList.toggle('hide',!ok);$('rskn').classList.toggle('hide',ok);if(!ok)$('rsk').checked=false}
+let lkArm=false;
+function lockFlat(){if(!lkArm){lkArm=true;$('lkb').textContent='Tap again to confirm';setTimeout(()=>{lkArm=false;const b=$('lkb');if(b)b.textContent='Lock access to my flat'},4000);return}lkArm=false;S.v.filter(v=>v.flat===flat&&(v.status==='expected'||v.status==='pending')).forEach(v=>{v.status='cancelled';v.t=Date.now()});delete S.pn[flat];S.a.unshift({id:uid(),flat,t:Date.now(),ack:false,kind:'lock'});save(`${flat} locked its access and cancelled every entry code. The committee must issue a new PIN.`);leave()}
+function expR(){const now=Date.now(),L=[];Object.keys(S.wn||{}).forEach(f=>Object.keys(S.wn[f]||{}).forEach(c=>{if(S.wn[f][c]>now)L.push({f,c,u:S.wn[f][c]})}));Object.keys(S.lg||{}).forEach(f=>{if(S.lg[f])L.push({f,c:'',u:0})});
+  $('gexp').innerHTML=L.length?L.sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:0).map(x=>x.c?`<div class="row"><div><b>${x.f} expects ${esc(x.c)}</b><small>Cleared until ${tm(x.u)}. Still check the rider’s order and ID.</small></div><span class="tag t-approved">Expected</span></div>`:`<div class="row"><div><b>${x.f}: leave at the gate</b><small>Take the parcel. Do not let the rider in.</small></div><span class="tag t-held">Gate only</span></div>`).join(''):'<div class="empty" style="margin-top:8px">No residents are expecting a delivery right now.</div>';
+  if(selCo)selTxt()}
+function selTxt(){const f=$('gf2').value;let h='';if(selCo)h=(S.lg||{})[f]?`${f} wants parcels left at the gate. Do not let the rider in.`:winOn(f,selCo)?`${f} expects ${selCo} until ${tm(S.wn[f][selCo])}.`:`${f} is not expecting ${selCo}. The resident will be asked.`;$('gsel').textContent=selCo?`Selected: ${selCo}. ${h}`:'Tap a company'}
+const AT=a=>a.kind==='lock'?[`Flat ${a.flat} locked its access`,'Codes cancelled. Do not admit guests for this flat without calling the resident.']:a.kind==='misuse'?[`${a.flat} refused ${esc(a.name||'a guest')}`,'The resident refused entry. Hold the visitor at the gate and tell the committee.']:a.kind==='expect'?[`${a.flat} expects ${esc(a.company)}`,`Cleared until ${tm(a.until)}. Check the rider’s order and ID, then log it under Delivery in one tap.`]:a.kind==='leave'?[`${a.flat} wants deliveries left at the gate`,'Take the parcel at the gate. Do not let the rider in.']:[`SOS from ${a.flat}`,'Go to the flat now'];
+function preapprove(){const n=val('rn');if(!n){$('rn').focus();return}const h=+$('rv').value;S.v.unshift({id:uid(),name:n,flat,purpose:$('rp').value,status:'expected',code:String(Math.floor(1000+Math.random()*9000)),exp:Date.now()+h*36e5,skip:$('rsk').checked&&SKIPOK.includes($('rp').value),t:Date.now()});$('rn').value='';$('rsk').checked=false;save(`${flat} pre-approved ${n} for ${h} hours.`)}
+function sos(){if(!armed){armed=true;render();setTimeout(()=>{armed=false;render()},4000);return}armed=false;S.a.unshift({id:uid(),flat,t:Date.now(),ack:false});save(`SOS from ${flat}!`)}
+/* Society360 */
+function pay(m){S.p[flat+'|'+m]=true;save(`${flat} paid ${rs(AMT)} maintenance for ${m}.`)}
+function complain(){const t=val('ct');if(!t){$('ct').focus();return}S.c.unshift({id:uid(),flat,cat:$('cc').value,text:t,status:'open',t:Date.now()});$('ct').value='';save(`${flat} raised a ${$('cc').value.toLowerCase()} complaint.`)}
+function cstat(id,st){const c=S.c.find(x=>x.id===id);if(!c)return;c.status=st;save(`Complaint from ${c.flat} (${c.cat.toLowerCase()}) is now ${LBL[st].toLowerCase()}.`)}
+function book(){const d=$('bd').value;if(!d){$('bd').focus();return}S.b.unshift({id:uid(),flat,am:$('ba').value,date:d,slot:$('bs').value,status:'pending',t:Date.now()});save(`${flat} requested the ${$('ba').value.toLowerCase()} on ${dt(d)}.`)}
+function bstat(id,st){const b=S.b.find(x=>x.id===id);if(!b)return;b.status=st;save(`${b.am} booking for ${b.flat} was ${st==='approved'?'approved':'declined'}.`)}
+function notice(){const t=val('nt');if(!t){$('nt').focus();return}S.n.unshift({id:uid(),title:t,body:val('nb'),t:Date.now()});$('nt').value=$('nb').value='';save(`Committee posted a notice: ${t}.`)}
+
+const tg=s=>`<span class="tag t-${s}">${LBL[s]}</span>`,none=t=>`<div class="empty" style="margin-top:8px">${t}</div>`;
+function vrow(v,mode){let a='';const st=v.status==='expected'&&v.exp&&v.exp<Date.now()?'expired':v.status;
+  if(mode==='g'){if(v.status==='approved')a=`<button class="btn sm g" onclick="setStatus('${v.id}','in')">Let in</button>`;if(v.status==='in')a=`<button class="btn sm o" onclick="setStatus('${v.id}','out')">Check out</button>`;if(v.status==='wrongflat')a=`<select id="fx_${v.id}" aria-label="Correct flat" style="width:auto;padding:6px 8px">${FLATS.filter(x=>x!==v.flat).map(x=>`<option>${x}</option>`).join('')}</select><button class="btn sm b" onclick="fixFlat('${v.id}')">Re-send</button>`}
+  if(mode==='r'&&st==='expected')a=`<span class="code" title="Share this code with your visitor">${v.code}</span><button class="btn sm o" onclick="setStatus('${v.id}','cancelled')">Cancel</button>`;
+  if(mode==='r'&&v.status==='approved'&&v.purpose==='Delivery')a=`<button class="btn sm r" onclick="setStatus('${v.id}','denied')">Stop entry</button>`;
+  return `<div class="row"><div><b>${esc(v.name)}</b><small>${esc(v.purpose)} · ${v.flat} · ${tm(v.t)}${st==='expected'&&v.exp?` · valid until ${tm(v.exp)}`:''}${v.otp&&mode==='g'&&(v.status==='pending'||v.status==='approved')?` · OTP <span class="code" style="font-size:16px;letter-spacing:2px">${v.otp}</span>`:''}</small></div><div class="acts">${tg(st)}${a}</div></div>`}
+function render(){
+  if(!role)return;const V=view(),sg=mod==='sg';
+  $('mSG').className=sg?'on':'';$('mSC').className=sg?'':'on';$('mSC').classList.toggle('hide',role==='guard');
+  $('who').textContent=role==='res'?`Flat ${flat} · Resident`:role==='guard'?'Security guard':'Committee';
+  $('mt').textContent=sg?'SmartGate':'Society360';$('mg').textContent=sg?'Security':'Apartment management';$('mg').className='mtag '+mod;
+  $('md').textContent=sg?'Visitors, entry codes and emergency alerts at the gate.':'Maintenance dues, complaints, notices and amenity bookings.';
+  const TL=T[role][mod]||T[role].sg;if(!TL.some(x=>x[0]===tab))tab='main';
+  $('tabs').classList.toggle('hide',TL.length<2);$('tabs').innerHTML=TL.map(x=>`<button class="${x[0]===tab?'on':''}" onclick="setTab('${x[0]}')">${x[1]}</button>`).join('');
+  ['sgG','sgC','sgR','scR','scA'].forEach(id=>$(id).classList.toggle('hide',!(tab==='main'&&id===V)));
+  ['pVh','pDh','pSh','pRp','pPl','pAc','pDr','pVd','pTr','pFa','pRn','pRr'].forEach(id=>$(id).classList.toggle('hide',id!==tab));
+  const dec=FLATS.filter(f=>paid(f,'Dec 2026')).length,mine=S.v.filter(v=>v.flat===flat),openC=S.c.filter(x=>x.status!=='done').length,pb=S.b.filter(x=>x.status==='pending').length;
+  const st={sgG:[[S.v.filter(v=>v.status==='in').length,'Inside now'],[S.v.filter(v=>v.status==='pending').length,'Waiting for approval'],[S.a.filter(a=>!a.ack&&!a.kind).length,'Open SOS alerts']],
+    sgC:[[S.v.filter(v=>v.status==='in').length,'Inside now'],[S.v.filter(v=>v.status==='pending').length,'Waiting for approval'],[S.a.filter(a=>!a.ack&&!a.kind).length,'Open SOS alerts']],
+    sgR:[[mine.filter(v=>v.status==='in').length,'My visitors inside'],[mine.filter(v=>v.status==='pending').length,'Waiting for my decision'],[mine.filter(v=>v.status==='expected'&&!(v.exp&&v.exp<Date.now())).length,'Active entry codes']],
+    scR:[[MON.filter(m=>!paid(flat,m)).length,'Dues pending'],[S.c.filter(x=>x.flat===flat&&x.status!=='done').length,'My open complaints'],[S.b.filter(x=>x.flat===flat&&x.status==='pending').length,'My bookings pending']],
+    scA:[[Math.round(dec/FLATS.length*100)+'%','December dues collected'],[openC,'Open complaints'],[pb,'Booking requests pending']]}[V];
+  st.forEach((x,i)=>{$('s'+(i+1)).textContent=x[0];$('l'+(i+1)).textContent=x[1]});
+  
+  if(V==='sgG')expR();
+  $('alerts').innerHTML=V==='sgG'?S.a.filter(x=>!x.ack&&!(x.kind==='expect'&&x.until<Date.now())).map(a=>`<div class="alert${a.kind==='expect'||a.kind==='leave'?' note':''}" role="alert"><div><b>${AT(a)[0]}</b><div>${tm(a.t)} · ${AT(a)[1]}</div></div><button class="btn sm" onclick="ack('${a.id}')">Acknowledge</button></div>`).join(''):'';
+  if(V==='sgG')$('glist').innerHTML=S.v.length?S.v.map(v=>vrow(v,'g')).join(''):none('No visitors yet. Add one on the left.');
+  if(V==='sgC')$('clog').innerHTML=S.v.length?S.v.map(v=>vrow(v,'')).join(''):none('No visitors logged yet.');
+  if(V==='sgR'){const pend=mine.filter(v=>v.status==='pending'),rest=mine.filter(v=>v.status!=='pending');
+    $('rpend').innerHTML=pend.length?pend.map(v=>`<div class="row"><div><b>${esc(v.name)}</b><small>${esc(v.purpose)} · ${v.id4?'arrived with your entry code, ID ending '+esc(v.id4):'at the gate'} since ${tm(v.t)}${v.otp?` · OTP <span class="code" style="font-size:16px;letter-spacing:2px">${v.otp}</span>`:''}</small></div><div class="acts"><button class="btn sm g" onclick="setStatus('${v.id}','approved')">Approve</button><button class="btn sm r" onclick="setStatus('${v.id}','denied')">Deny</button><button class="btn sm o" onclick="setStatus('${v.id}','wrongflat')">Not my flat</button></div></div>`).join(''):none('No one is waiting at the gate.');
+    $('rlist').innerHTML=rest.length?rest.map(v=>vrow(v,'r')).join(''):none('Visitors you approve or expect will show up here.');
+    $('sos').textContent=armed?'Tap again to confirm SOS':'Send SOS to security';
+    const last=S.a.find(x=>x.flat===flat&&!x.kind);$('sosmsg').textContent=last?(last.ack?`Your last SOS (${tm(last.t)}) was acknowledged by the guard.`:`SOS sent at ${tm(last.t)}. Waiting for the guard.`):'Use only in an emergency. The guard desk gets an alarm.'}
+  if(V==='scR'){
+    $('dues').innerHTML=MON.map(m=>`<div class="row"><div><b>${m}</b><small>${rs(AMT)} maintenance</small></div><div class="acts">${paid(flat,m)?tg('paid'):`<button class="btn sm g" onclick="pay('${m}')">Pay ${rs(AMT)}</button>`}</div></div>`).join('');
+    $('rnot').innerHTML=S.n.map(n=>`<div class="row"><div><b>${esc(n.title)}</b><small>${esc(n.body)}</small></div><small>${dt(n.t)}</small></div>`).join('');
+    const mc=S.c.filter(x=>x.flat===flat),mb=S.b.filter(x=>x.flat===flat);
+    $('rreq').innerHTML=(mc.length||mb.length)?mc.map(c=>`<div class="row"><div><b>${esc(c.cat)}</b><small>${esc(c.text)}</small></div>${tg(c.status)}</div>`).join('')+mb.map(b=>`<div class="row"><div><b>${esc(b.am)}</b><small>${dt(b.date)} · ${esc(b.slot)}</small></div>${tg(b.status)}</div>`).join(''):none('Your complaints and bookings will appear here.')}
+  if(V==='scA'){
+    $('coll').innerHTML=`<b style="font:800 28px Outfit">${rs(dec*AMT)}</b> <small class="empty">of ${rs(FLATS.length*AMT)}</small><div class="prog"><i style="width:${dec/FLATS.length*100}%"></i></div><div class="fl">${FLATS.map(f=>`<span class="tag ${paid(f,'Dec 2026')?'t-paid':'t-open'}">${f}</span>`).join('')}</div>`;
+    $('acomp').innerHTML=S.c.length?S.c.map(c=>`<div class="row"><div><b>${esc(c.cat)} · ${c.flat}</b><small>${esc(c.text)}</small></div><div class="acts">${tg(c.status)}${c.status==='open'?`<button class="btn sm b" onclick="cstat('${c.id}','progress')">Start</button>`:''}${c.status!=='done'?`<button class="btn sm g" onclick="cstat('${c.id}','done')">Resolve</button>`:''}</div></div>`).join(''):none('No complaints yet.');
+    $('abook').innerHTML=S.b.length?S.b.map(b=>`<div class="row"><div><b>${esc(b.am)} · ${b.flat}</b><small>${dt(b.date)} · ${esc(b.slot)}</small></div><div class="acts">${tg(b.status)}${b.status==='pending'?`<button class="btn sm g" onclick="bstat('${b.id}','approved')">Approve</button><button class="btn sm r" onclick="bstat('${b.id}','denied')">Decline</button>`:''}</div></div>`).join(''):none('No booking requests yet.')}
+  more();trr();pins();rentR();$('feed').innerHTML=S.f.length?S.f.map(x=>`<div><span>${tm(x.t)}</span>${esc(x.m)}</div>`).join(''):none('No activity yet.')}
+
+const T={guard:{sg:[['main','Gate desk'],['pVh','Vehicles and parcels'],['pDh','Daily help'],['pSh','Shift notes']]},res:{sg:[['main','Visitors'],['pRp','Parcels and daily help'],['pTr','Delivery settings']],sc:[['main','Home'],['pPl','Polls'],['pDr','Directory'],['pVd','Vendors'],['pRr','My rent']]},adm:{sg:[['main','Gate log'],['pSh','Shift notes']],sc:[['main','Overview'],['pPl','Polls and AGM'],['pAc','Accounts'],['pDr','Directory'],['pVd','Vendors and staff'],['pFa','Flat access'],['pRn','Rent']]}};
+/* Deliveries */
+const COS=['Swiggy','Zomato','Amazon','Flipkart','Blinkit','Zepto','BigBasket','Dunzo'];
+let selCo='',cfGo=null;
+function askFlat(f,what,go){const d=S.dr[f];$('cff').textContent=f;$('cfn').textContent=d?`${d.name}${d.kind?' · '+d.kind:''}`:'Resident name not added yet';$('cfw').textContent=what;cfGo=go;$('cf').classList.remove('hide');$('cfy').focus()}
+function cfYes(){const g=cfGo;cfGo=null;$('cf').classList.add('hide');if(g)g()}
+function cfNo(){cfGo=null;$('cf').classList.add('hide')}
+addEventListener('keydown',e=>{if(e.key==='Escape'){cfNo();idCancel()}});
+function fixFlat(id){const v=S.v.find(x=>x.id===id),f=$('fx_'+id).value;if(!v)return;const old=v.flat,co=COS.find(c=>v.name.toLowerCase().includes(c.toLowerCase()));v.flat=f;v.status='pending';v.t=Date.now();save(`${v.name} moved from ${old} to ${f}.`)}
+
+const newOtp=()=>String(Math.floor(1000+Math.random()*9000));
+function showOtp(id,name,f,o){const e=$(id);e.innerHTML=`<small>OTP for ${esc(name)} · ${f}</small><b>${o}</b><small>Read it to the resident to confirm this visitor.</small>`;e.classList.remove('hide')}
+function drawChips(){$('gchips').innerHTML=COS.map(c=>`<button class="btn sm ${c===selCo?'g':'o'}" aria-pressed="${c===selCo}" onclick="pickCo('${c}')">${c===selCo?'✓ ':''}${c}</button>`).join('')}
+function pickCo(c){selCo=selCo===c?'':c;selTxt();drawChips()}
+/* Rent */
+const MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const ymNow=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+const mlab=m=>MS[+m.slice(5)-1]+' '+m.slice(0,4);
+function mlist(since){const out=[],end=ymNow();let [y,m]=since.split('-').map(Number);for(let i=0;i<36;i++){const k=y+'-'+String(m).padStart(2,'0');if(k>end)break;out.push(k);m++;if(m>12){m=1;y++}}return out.reverse()}
+const W1=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],W2=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+const w99=n=>n<20?W1[n]:W2[Math.floor(n/10)]+(n%10?' '+W1[n%10]:''),w999=n=>(n>99?W1[Math.floor(n/100)]+' hundred'+(n%100?' ':''):'')+(n%100?w99(n%100):'');
+function inWords(n){if(!n)return 'zero';const o=[],cr=Math.floor(n/1e7),lk=Math.floor(n/1e5)%100,th=Math.floor(n/1e3)%100,r=n%1e3;if(cr)o.push(w999(cr)+' crore');if(lk)o.push(w99(lk)+' lakh');if(th)o.push(w99(th)+' thousand');if(r)o.push(w999(r));return o.join(' ')}
+let pyT=null,rcTxt='';
+function addTen(){const n=val('rtn'),a=parseInt(val('rta'),10);if(!n){$('rtn').focus();return}if(!(a>0)){$('rta').focus();return}const f=$('rtf').value;S.rt.unshift({id:uid(),flat:f,name:n,phone:val('rtp'),rent:a,since:$('rts').value||ymNow(),t:Date.now()});$('rtn').value=$('rtp').value=$('rta').value='';save(`Committee added tenant ${n} for ${f}. Rent ${rs(a)} per month.`)}
+function openPay(tid,ym){const t=S.rt.find(x=>x.id===tid);if(!t)return;pyT={tid,ym};$('rpw').textContent=`${t.name} · ${t.flat} · ${mlab(ym)} · ${rs(t.rent)}`;$('rpr').value='';$('rpm').classList.remove('hide')}
+function savePay(){if(!pyT)return;const t=S.rt.find(x=>x.id===pyT.tid);if(!t)return;let rec=S.rp.find(x=>x.tid===t.id&&x.ym===pyT.ym);const ym=pyT.ym;if(!rec){const d=new Date(),ds=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');rec={id:uid(),tid:t.id,ym,amt:t.rent,mode:$('rpd').value,ref:val('rpr'),rno:'KH-'+ds+'-'+Math.floor(1000+Math.random()*9000),t:Date.now()};S.rp.unshift(rec);save(`Rent received from ${t.name} (${t.flat}) for ${mlab(ym)}. Receipt ${rec.rno}.`)}$('rpm').classList.add('hide');pyT=null;viewRc(rec.id)}
+function viewRc(id){const r=S.rp.find(x=>x.id===id),t=r&&S.rt.find(x=>x.id===r.tid);if(!r||!t)return;const W=inWords(r.amt),dd=new Date(r.t).toLocaleDateString([],{day:'numeric',month:'long',year:'numeric'});
+  $('rcb').innerHTML=`<div class="rcp"><div style="text-align:center"><div class="rch">Kurukunda’s Heights</div><div style="font-weight:600">Rent Receipt</div></div><table><tr><td>Receipt no.</td><td><b>${esc(r.rno)}</b></td></tr><tr><td>Date</td><td>${dd}</td></tr><tr><td>Received from</td><td>${esc(t.name)}</td></tr><tr><td>Flat</td><td>${esc(t.flat)}</td></tr><tr><td>Rent for</td><td>${mlab(r.ym)}</td></tr><tr><td>Amount</td><td><b>${rs(r.amt)}</b><br><small>Rupees ${W[0].toUpperCase()+W.slice(1)} only</small></td></tr><tr><td>Payment mode</td><td>${esc(r.mode)}${r.ref?' · Ref '+esc(r.ref):''}</td></tr></table><div class="rsg">Authorised signatory<br>Committee, Kurukunda’s Heights</div></div>`;
+  rcTxt=`Rent receipt ${r.rno}\nKurukunda’s Heights\nFlat ${t.flat} · ${t.name}\nRent for ${mlab(r.ym)}: ${rs(r.amt)} received by ${r.mode}${r.ref?' (ref '+r.ref+')':''} on ${dd}.`;$('rcm').classList.remove('hide')}
+function shareRc(){if(navigator.share)navigator.share({title:'Rent receipt',text:rcTxt}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(rcTxt).then(()=>toast('Receipt text copied'));else toast('Sharing is not available on this device')}
+function rentR(){const cur=ymNow(),rec=(t,m)=>S.rp.find(x=>x.tid===t.id&&x.ym===m),row=(t,u,x)=>`<div class="row"><div><b>${t}</b><small>${u}</small></div><div class="acts">${x||''}</div></div>`,
+  months=(t,adm)=>mlist(t.since).map(m=>{const r=rec(t,m);return `<div class="row" style="margin-top:8px"><div><b>${mlab(m)}</b><small>${r?'Received '+dt(r.t)+' · '+esc(r.mode)+' · '+esc(r.rno):rs(t.rent)+' due'}</small></div><div class="acts">${r?`<span class="tag t-paid">Paid</span><button class="btn sm o" onclick="viewRc('${r.id}')">Receipt</button>`:`<span class="tag t-open">Due</span>${adm?`<button class="btn sm g" onclick="openPay('${t.id}','${m}')">Received</button>`:''}`}</div></div>`}).join('');
+  let due=0,over=0,col=0;S.rt.forEach(t=>mlist(t.since).forEach(m=>{const r=rec(t,m);if(r){if(m===cur)col+=r.amt}else if(m===cur)due+=t.rent;else over+=t.rent}));
+  $('rsum').innerHTML=row('Due this month',mlab(cur),`<b>${rs(due)}</b>`)+row('Overdue','Earlier months',`<b style="color:${over?'var(--red)':'inherit'}">${rs(over)}</b>`)+row('Received this month',mlab(cur),`<b>${rs(col)}</b>`);
+  $('rtl').innerHTML=S.rt.length?S.rt.map(t=>`<div class="row" style="display:block"><b>${esc(t.name)} · ${esc(t.flat)}</b><small>${rs(t.rent)} per month${t.phone?' · '+esc(t.phone):''}</small>${months(t,true)}</div>`).join(''):none('No tenants added yet.');
+  const mine=S.rt.filter(t=>t.flat===flat);$('mrl').innerHTML=mine.length?mine.map(t=>`<div class="row" style="display:block"><b>${esc(t.name)}</b><small>${rs(t.rent)} per month</small>${months(t,false)}</div>`).join(''):none('No tenant rent record is set up for your flat. Ask the committee.')}
+const winOn=(f,c)=>(((S.wn||{})[f]||{})[c]||0)>Date.now();
+function quickDel(){if(!selCo){$('gsel').textContent='Tap a company first.';return}if(!$('gdv').checked){$('gsel').textContent='Tick the box: the rider must show the order for this flat and a company ID.';return}askFlat($('gf2').value,`${selCo} delivery`,quickGo)}
+function quickGo(){const c=selCo,f=$('gf2').value;selCo='';$('gdv').checked=false;$('gsel').textContent='Tap a company';drawChips();
+  if((S.lg||{})[f]){S.pk.unshift({id:uid(),flat:f,from:`${c} delivery`,status:'held',t:Date.now()});const e=$('dotp');e.innerHTML=`<small>${f} chose Leave at the gate</small><b style="font-size:22px;letter-spacing:0">Take the parcel here</b><small>Do not let the rider in.</small>`;e.classList.remove('hide');save(`${f} wants deliveries left at the gate. The ${c} parcel is held and the rider does not enter.`);return}
+  const auto=winOn(f,c),o=newOtp();S.v.unshift({id:uid(),name:`${c} delivery`,flat:f,purpose:'Delivery',status:auto?'approved':'pending',otp:o,t:Date.now()});showOtp('dotp',`${c} delivery`,f,o);save(auto?`${f} is expecting ${c}. Rider cleared to enter after the guard checks.`:`${c} delivery at the gate for ${f}. Waiting for resident.`)}
+function togWn(c){S.wn=S.wn||{};const m=S.wn[flat]=S.wn[flat]||{};if(winOn(flat,c)){delete m[c];S.a.forEach(a=>{if(a.kind==='expect'&&a.flat===flat&&a.company===c)a.ack=true});save(`${flat} cancelled the expected ${c} delivery.`)}else{const d=+(($('wdur')||{}).value)||60;m[c]=Date.now()+d*60000;S.a.unshift({id:uid(),flat,company:c,until:m[c],t:Date.now(),ack:false,kind:'expect'});save(`${flat} is expecting a ${c} delivery until ${tm(m[c])}.`)}}
+function togLg(){S.lg=S.lg||{};S.lg[flat]=!S.lg[flat];if(S.lg[flat])S.a.unshift({id:uid(),flat,t:Date.now(),ack:false,kind:'leave'});else S.a.forEach(a=>{if(a.kind==='leave'&&a.flat===flat)a.ack=true});save(`${flat} ${S.lg[flat]?'now wants':'no longer wants'} deliveries left at the gate.`)}
+function trr(){$('trl').innerHTML=COS.map(c=>{const on=winOn(flat,c);return `<button class="btn sm ${on?'g':'o'}" aria-pressed="${on}" onclick="togWn('${c}')">${on?'✓ '+c+' until '+tm(S.wn[flat][c]):c}</button>`}).join('');const on=!!(S.lg||{})[flat];$('lgr').innerHTML=`<button class="btn sm ${on?'g':'o'}" aria-pressed="${on}" onclick="togLg()">${on?'✓ Leave at the gate is on':'Turn on leave at the gate'}</button>`}
+drawChips();
+/* SmartGate extras */
+function vIn(){const n=val('vn').toUpperCase();if(!n){$('vn').focus();return}const f=$('vf').value,t=$('vt').value;S.vh.unshift({id:uid(),no:n,flat:f,type:t,status:'in',t:Date.now()});$('vn').value='';save(`${n} (${t.toLowerCase()}) entered for ${f}.`)}
+function vOut(id){const x=S.vh.find(v=>v.id===id);if(x){x.status='out';x.t=Date.now();save(`${x.no} left the premises.`)}}
+function pIn(){const c=val('pc');if(!c){$('pc').focus();return}const f=$('pf').value;S.pk.unshift({id:uid(),flat:f,from:c,status:'held',t:Date.now()});$('pc').value='';save(`Parcel from ${c} for ${f} is at the gate.`)}
+function pOut(id){const x=S.pk.find(v=>v.id===id);if(x){x.status='collected';save(`Parcel for ${x.flat} was handed over.`)}}
+function addHelp(){const n=val('hn');if(!n){$('hn').focus();return}const r=$('hr').value;S.dh.unshift({id:uid(),flat,name:n,role:r,status:'away',t:Date.now()});$('hn').value='';save(`${flat} registered ${n} as ${r.toLowerCase()}.`)}
+function hStat(id,st){const x=S.dh.find(v=>v.id===id);if(x){x.status=st;save(`${x.name} (${x.flat}) ${st==='in'?'checked in':'checked out'}.`)}}
+function shNote(){const n=val('sn');if(!n){$('sn').focus();return}S.sh.unshift({id:uid(),text:n,t:Date.now()});$('sn').value='';save('Guard added a shift handover note.')}
+/* Society360 extras */
+function addPoll(){const q=val('pq'),o=val('po').split(',').map(x=>x.trim()).filter(Boolean).slice(0,5);if(!q){$('pq').focus();return}if(o.length<2){$('po').focus();return}S.pl.unshift({id:uid(),t:Date.now(),q,o,votes:{},closed:false});$('pq').value='';save(`Committee published a poll: ${q}`)}
+function vote(id,i){const p=S.pl.find(x=>x.id===id);if(p&&!p.closed){p.votes[flat]=i;save(`${flat} voted in a poll.`)}}
+function closePoll(id){const p=S.pl.find(x=>x.id===id);if(p){p.closed=true;save(`Poll closed: ${p.q}`)}}
+function addExp(){const a=parseInt(val('ea'),10);if(!(a>0)){$('ea').focus();return}const c=$('ec').value;S.ex.unshift({id:uid(),cat:c,amt:a,note:val('ex'),t:Date.now()});$('ea').value=$('ex').value='';save(`Expense recorded: ${c} ${rs(a)}.`)}
+function saveDir(){const n=val('dn');if(!n){$('dn').focus();return}S.dr[flat]={name:n,phone:val('dp'),kind:$('dk').value};save(`${flat} updated resident details.`)}
+function addVen(){const n=val('vm');if(!n){$('vm').focus();return}S.vd.unshift({id:uid(),t:Date.now(),name:n,svc:val('vs')||'Service',phone:val('vp')});$('vm').value=$('vs').value=$('vp').value='';save(`Added ${n} to vendors and staff.`)}
+function delVen(id){S.vd=S.vd.filter(x=>x.id!==id);save('Removed a vendor.')}
+function more(){
+  const G=role==='guard',A=role==='adm',R=role==='res',row=(t,s,x)=>`<div class="row"><div><b>${t}</b><small>${s}</small></div><div class="acts">${x||''}</div></div>`,btn=(c,l,f)=>`<button class="btn sm ${c}" onclick="${f}">${l}</button>`;
+  $('shf').classList.toggle('hide',!G);$('pSh').classList.toggle('one',!G);$('plf').classList.toggle('hide',!A);$('pPl').classList.toggle('one',!A);
+  $('drf').classList.toggle('hide',!R);$('pDr').classList.toggle('one',!R);$('vdf').classList.toggle('hide',!A);$('pVd').classList.toggle('one',!A);
+  $('vlist').innerHTML=S.vh.length?S.vh.map(x=>row(esc(x.no),`${esc(x.type)} · ${x.flat} · ${tm(x.t)}`,tg(x.status)+(x.status==='in'?btn('o','Vehicle out',`vOut('${x.id}')`):''))).join(''):none('No vehicles logged yet.');
+  $('pclist').innerHTML=S.pk.length?S.pk.map(x=>row(esc(x.from),`For ${x.flat} · ${tm(x.t)}`,tg(x.status)+(x.status==='held'?btn('g','Handed over',`pOut('${x.id}')`):''))).join(''):none('No parcels recorded.');
+  $('dhlist').innerHTML=S.dh.length?S.dh.map(x=>row(esc(x.name),`${esc(x.role)} · ${x.flat}`,tg(x.status)+btn(x.status==='in'?'o':'g',x.status==='in'?'Check out':'Check in',`hStat('${x.id}','${x.status==='in'?'out':'in'}')`))).join(''):none('No daily help registered yet. Residents register helpers from their portal.');
+  $('shlist').innerHTML=S.sh.length?S.sh.map(x=>row(esc(x.text),`${dt(x.t)} · ${tm(x.t)}`)).join(''):none('No handover notes yet.');
+  $('mpl').innerHTML=S.pk.filter(x=>x.flat===flat).map(x=>row(esc(x.from),tm(x.t),tg(x.status))).join('')||none('No parcels for your flat.');
+  $('mdh').innerHTML=S.dh.filter(x=>x.flat===flat).map(x=>row(esc(x.name),esc(x.role),tg(x.status))).join('')||none('Register your maid, cook or driver on the left.');
+  $('pllist').innerHTML=S.pl.length?S.pl.map(p=>{const tot=Object.keys(p.votes).length,my=p.votes[flat];return `<div class="row" style="display:block"><b>${esc(p.q)}</b><small>${tot} of ${FLATS.length} flats voted${p.closed?' · Closed':''}</small>${p.o.map((o,i)=>{const n=Object.values(p.votes).filter(v=>v===i).length,pc=tot?Math.round(n/tot*100):0;return `<div style="margin-top:10px"><div class="acts" style="justify-content:space-between"><span>${esc(o)}</span><span class="acts"><small>${n} (${pc}%)</small>${R&&!p.closed?btn(my===i?'g':'o',my===i?'Voted':'Vote',`vote('${p.id}',${i})`):''}</span></div><div class="pb"><i style="width:${pc}%"></i></div></div>`}).join('')}${A&&!p.closed?`<div style="margin-top:12px">${btn('o','Close poll',`closePoll('${p.id}')`)}</div>`:''}</div>`}).join(''):none('No polls yet.');
+  const inc=FLATS.reduce((t,f)=>t+MON.filter(m=>paid(f,m)).length*AMT,0),exp=S.ex.reduce((t,x)=>t+x.amt,0);
+  $('acs').innerHTML=row('Maintenance collected','Oct to Dec 2026',`<b>${rs(inc)}</b>`)+row('Expenses','All recorded',`<b>${rs(exp)}</b>`)+row('Balance','Collected minus expenses',`<b style="color:${inc-exp<0?'var(--red)':'var(--sc)'}">${rs(inc-exp)}</b>`);
+  $('exlist').innerHTML=S.ex.length?S.ex.map(x=>row(`${esc(x.cat)} · ${rs(x.amt)}`,`${esc(x.note||'No note')} · ${dt(x.t)}`)).join(''):none('No expenses recorded yet.');
+  $('drlist').innerHTML=FLATS.map(f=>{const d=S.dr[f];return row(f,d?`${esc(d.name)} · ${esc(d.phone||'No phone')}`:'Not added yet',d?`<span class="tag t-expected">${esc(d.kind)}</span>`:'')}).join('');
+  if(R&&tab==='pDr'&&S.dr[flat]&&!$('dn').value&&!$('dp').value){$('dn').value=S.dr[flat].name;$('dp').value=S.dr[flat].phone||'';$('dk').value=S.dr[flat].kind}
+  $('vdlist').innerHTML=S.vd.length?S.vd.map(x=>row(esc(x.name),`${esc(x.svc)} · ${x.phone?`<a href="tel:${esc(x.phone)}">${esc(x.phone)}</a>`:'No phone'}`,A?btn('r','Remove',`delVen('${x.id}')`):'')).join(''):none('No vendors or staff added yet.');
+}
+['tower','tower2'].forEach(id=>{const tw=$(id);for(let i=0;i<72;i++){const d=document.createElement('i');if(Math.random()<.45){d.className='lit';d.style.animationDelay=(i*35)+'ms'}tw.appendChild(d)}});
+let k=0;$('spn').innerHTML='Kurukunda’s Heights'.split(' ').map(w=>`<span class="w">${[...w].map(c=>`<span class="c" style="animation-delay:${(.5+k++*.07).toFixed(2)}s">${c}</span>`).join('')}</span>`).join(' ');
+function openGate(){const sp=$('splash');if(sp.classList.contains('go'))return;sp.classList.add('go');setTimeout(()=>$('welcome').classList.remove('hide'),800);setTimeout(()=>sp.classList.add('hide'),1600)}
+const fo=FLATS.map(f=>`<option>${f}</option>`).join('');document.querySelectorAll('.fs').forEach(s=>s.innerHTML=fo);$('wf').innerHTML=fo;$('rp').onchange=skT;$('gf2').onchange=selTxt;skT();$('rts').value=ymNow();cloudStart();setInterval(()=>{if(role==='res'||role==='guard')render()},30000);
+document.querySelectorAll('.pp').forEach(s=>s.innerHTML=PURP.map(p=>`<option>${p}</option>`).join(''));
+$('bd').min=new Date().toISOString().slice(0,10);$('bd').value=new Date(Date.now()+864e5).toISOString().slice(0,10);
+</script>
+</body>
+</html>
